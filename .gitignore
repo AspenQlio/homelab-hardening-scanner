@@ -23,3 +23,7 @@ __pycache__/
 .Trashes
 ehthumbs.db
 Thumbs.db
+
+# reportes locales de auditoría (no publicar)
+mi_auditoria.md
+*.md.out
