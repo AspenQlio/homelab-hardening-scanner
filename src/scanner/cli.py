@@ -37,7 +37,7 @@ def _docker_members() -> tuple[str, ...]:
 def _collect_findings() -> tuple[AuditFinding, ...]:
     runner = SystemCommandRunner()
     auditors = (
-        SSHAuditor(),
+        SSHAuditor(runner),
         FirewallAuditor(runner),
         IdentityAuditor(),
         DockerAuditor(runner, _docker_members(), os.getenv("DOCKER_HOST", "")),

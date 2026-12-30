@@ -6,11 +6,11 @@ Homelab Hardening Scanner is a read-only configuration auditor for Linux machine
 
 ## Features
 
-- **SSH Posture Audit:** Verifies strict access rules in `/etc/ssh/sshd_config` (e.g., `PermitRootLogin no`).
+- **SSH Posture Audit:** Checks the effective `sshd` configuration (e.g., `PermitRootLogin no`). With root it asks `sshd -T`; otherwise it reads `/etc/ssh/sshd_config` the way `sshd` does, including `sshd_config.d/` drop-ins.
 - **Firewall Validation:** Checks if a firewall (`ufw` or `iptables`) is active and dropping inbound traffic by default.
 - **User & Privilege Audit:** Parses account databases to review `sudo` membership, interactive accounts, and `/etc/sudoers` permissions.
 - **Docker Audit:** Reviews root-equivalent group access, privileged containers, and daemon port exposure.
-- **System Health Audit:** Detects pending system updates and reboot markers.
+- **System Health Audit:** Detects pending system updates (including packages `apt upgrade` keeps back) and reboot markers.
 - **Markdown Reporting:** Provides a clean terminal UI and exports portable audit reports.
 
 ## Architecture
@@ -45,7 +45,7 @@ The tool executes read-only checks across the local system. It relies on Python 
 
 ## Usage
 
-Run the scanner to generate an audit report. Note that access to certain system files (like `/etc/shadow` or firewall states) may require elevated privileges.
+Run the scanner to generate an audit report. Run it with `sudo` for a complete audit: `sshd -T`, the SSH drop-in files, `/etc/shadow` and firewall states need root. A check that cannot run is reported as `ERROR`, never as a pass.
 
 ```bash
 uv run homelab-scanner scan --report audit.md
